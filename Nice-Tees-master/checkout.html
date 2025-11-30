@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <title>Nice Tees | Checkout</title>
+
+    <!-- FIREBASE SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhx5MtCcuajV_g6ZIsZv3B4EcMcvA-ckY",
+            authDomain: "nice-tees.firebaseapp.com",
+            projectId: "nice-tees",
+            storageBucket: "nice-tees.firebasestorage.app",
+            messagingSenderId: "168324442918",
+            appId: "1:168324442918:web:60657c43b1e2b07ebeafe7",
+            measurementId: "G-V7TC517P8N"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html">
+            <div class="logo"><strong>Nice<br>Tees</strong></div>
+        </a>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="admin.html" class="when-admin" style="display:none;">Admin</a>
+
+            <!-- logged out -->
+            <a href="login.html" class="when-logged-out">Log In</a>
+
+            <!-- logged in -->
+            <a href="#" onclick="handleLogout()" class="when-logged-in" style="display:none;">Log Out</a>
+        </nav>
+
+    </header>
+
+    <main class="checkout-container">
+
+        <h1>Checkout</h1>
+
+        <div class="checkout-grid">
+
+            <!-- Left: Contact & Shipping -->
+            <section class="checkout-section">
+                <h2>Shipping Information</h2>
+
+                <form id="checkoutForm">
+
+                    <label>Full Name</label>
+                    <input type="text" required>
+
+                    <label>Email</label>
+                    <input type="email" required>
+
+                    <label>Address</label>
+                    <input type="text" required>
+
+                    <label>City</label>
+                    <input type="text" required>
+
+                    <label>Zip Code</label>
+                    <input type="text" required>
+
+                    <label>Country</label>
+                    <input type="text" required>
+
+                    <button type="submit" class="checkout-btn">Place Order</button>
+                </form>
+            </section>
+
+            <!-- Right: Order Summary -->
+            <section class="checkout-section">
+                <h2>Order Summary</h2>
+
+                <div class="summary-item">
+                    <span>Graphic Tee – Blue</span>
+                    <span>$18.99</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>Vintage Sunset Tee</span>
+                    <span>$21.50</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-item total">
+                    <span>Total:</span>
+                    <span>$40.49</span>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <footer>
+        &copy; 2025 Nice Tees — All rights reserved.
+    </footer>
+
+</body>
+</html>

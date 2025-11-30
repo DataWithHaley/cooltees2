@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <title>Nice Tees | Admin Dashboard</title>
+
+    <!-- =====================
+         FIREBASE SDKs FIRST
+    ===================== -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhx5MtCcuajV_g6ZIsZv3B4EcMcvA-ckY",
+            authDomain: "nice-tees.firebaseapp.com",
+            projectId: "nice-tees",
+            storageBucket: "nice-tees.firebasestorage.app",
+            messagingSenderId: "168324442918",
+            appId: "1:168324442918:web:60657c43b1e2b07ebeafe7",
+            measurementId: "G-V7TC517P8N"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+
+    <!-- =====================
+         BLOCK UNAUTHORIZED USERS
+    ===================== -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            firebase.auth().onAuthStateChanged(function (user) {
+                const adminEmail = "admin@nice-tees.com";
+
+                if (!user) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                if (user.email !== adminEmail) {
+                    alert("Access denied: Admins only.");
+                    window.location.href = "index.html";
+                    return;
+                }
+
+                // Admin confirmed → reveal dashboard
+                document.getElementById("admin-content").style.display = "block";
+            });
+        });
+    </script>
+
+</head>
+<body>
+
+    <header>
+        <a href="index.html">
+            <div class="logo"><strong>Nice<br>Tees</strong></div>
+        </a>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="admin.html" class="when-admin" style="display:none;">Admin</a>
+
+            <!-- Show when logged out -->
+            <a href="login.html" class="when-logged-out">Log In</a>
+
+            <!-- Show when logged in -->
+            <a href="#" onclick="handleLogout()" class="when-logged-in" style="display:none;">Log Out</a>
+        </nav>
+    </header>
+
+    <!-- =====================
+         ADMIN CONTENT
+    ===================== -->
+    <div id="admin-content" style="display:none;">
+
+        <section class="hero admin-hero">
+            <h1>Admin Dashboard</h1>
+        </section>
+
+        <div class="container admin-container">
+
+            <h2>Product Management</h2>
+            <div class="admin-actions">
+                <button class="admin-btn add">Add Product</button>
+                <button class="admin-btn edit">Edit Product</button>
+                <button class="admin-btn delete">Delete Product</button>
+            </div>
+
+            <h2>Data Views</h2>
+            <div class="admin-actions">
+                <button class="admin-btn view">View Product List</button>
+                <button class="admin-btn view">View Orders List</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <footer>
+        &copy; 2025 Nice Tees — All rights reserved.
+    </footer>
+</body>
+</html>

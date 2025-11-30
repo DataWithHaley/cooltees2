@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Nice Tees | Product</title>
+
+    <!-- Firebase login only -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhx5MtCcuajV_g6ZIsZv3B4EcMcvA-ckY",
+            authDomain: "nice-tees.firebaseapp.com",
+            projectId: "nice-tees",
+            storageBucket: "nice-tees.firebasestorage.app",
+            messagingSenderId: "168324442918",
+            appId: "1:168324442918:web:60657c43b1e2b07ebeafe7"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html"><div class="logo"><strong>Nice<br>Tees</strong></div></a>
+
+        <!-- REQUIRED for mobile -->
+        <div class="hamburger" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Log In</a>
+        </nav>
+    </header>
+
+    <section class="product-hero">
+        <h1>Product Details</h1>
+    </section>
+
+    <div class="product-page-container" id="productContainer">
+        <h2>Loading product...</h2>
+    </div>
+
+    <!-- Must be LAST so product loads -->
+    <script src="script.js"></script>
+
+</body>
+</html>

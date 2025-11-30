@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <title>Nice Tees | Contact</title>
+
+    <!-- FIREBASE SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDhx5MtCcuajV_g6ZIsZv3B4EcMcvA-ckY",
+            authDomain: "nice-tees.firebaseapp.com",
+            projectId: "nice-tees",
+            storageBucket: "nice-tees.firebasestorage.app",
+            messagingSenderId: "168324442918",
+            appId: "1:168324442918:web:60657c43b1e2b07ebeafe7",
+            measurementId: "G-V7TC517P8N"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html"><div class="logo"><strong>Nice<br>Tees</strong></div></a>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+
+            <a href="admin.html" class="when-admin" style="display:none;">Admin</a>
+
+            <!-- logged out -->
+            <a href="login.html" class="when-logged-out">Log In</a>
+
+            <!-- logged in -->
+            <a href="#" onclick="handleLogout()" class="when-logged-in" style="display:none;">Log Out</a>
+        </nav>
+    </header>
+
+    <section class="hero contact-hero">
+        <h1>Contact Us</h1>
+    </section>
+
+    <div class="container contact-container">
+
+        <div class="contact-left">
+            <h2>We'd Love to Hear From You</h2>
+
+            <p>If you have any questions about our shirts, custom prints, shipping, or anything else — feel free to reach out.</p>
+
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:support@nicetees.com">support@nicetees.com</a>
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <a href="tel:5551234567">(555) 123-4567</a>
+            </p>
+
+            <p><strong>Address:</strong> 123 Tee Street, Cottonville, USA</p>
+        </div>
+
+        <div class="contact-right">
+            <form class="contact-form">
+                <label>Your Name</label>
+                <input type="text" placeholder="John Smith" required>
+
+                <label>Your Email</label>
+                <input type="email" placeholder="email@example.com" required>
+
+                <label>Message</label>
+                <textarea rows="5" placeholder="How can we help you?" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <footer>
+        &copy; 2025 Nice Tees — All rights reserved.
+    </footer>
+
+</body>
+</html>
